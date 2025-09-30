@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delhi Palace — Online Menu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1 id="brand">Delhi Palace</h1>
+<nav aria-label="Main navigation">
+<button class="back link" id="homeBtn">Home</button>
+</nav>
+</header>
+
+
+<main class="container" id="app">
+<!-- content injected by JS -->
+</main>
+
+
+<footer>
+<small>All prices shown in ZAR. Responsive demo.</small>
+</footer>
+
+
+<script>
+const app = document.getElementById("app");
+const homeBtn = document.getElementById("homeBtn");
+
+
+
+// Menu data with 3 meals per category
+const menu = {
+Starters: [
+{id: "bruschetta", name: "Bruschetta", price: 45, size: "2 slices", desc: "Toasted bread with tomato, basil & olive oil.", img: "https://via.placeholder.com/400x250"},
+{id: "soup", name: "Soup of the Day", price: 40, size: "250ml bowl", desc: "Freshly prepared soup served with bread.", img: "https://via.placeholder.com/400x250"},
+{id: "salad", name: "Greek Salad", price: 50, size: "Medium bowl", desc: "Fresh cucumbers, tomatoes, feta, and olives.", img: "https://via.placeholder.com/400x250"}
+],
+Mains: [
+{id: "steak", name: "Grilled Steak", price: 150, size: "300g", desc: "Tender beef steak grilled to your liking.", img: "https://via.placeholder.com/400x250"},
+{id: "pasta", name: "Creamy Pasta", price: 95, size: "Large plate", desc: "Pasta tossed in creamy sauce with mushrooms.", img: "https://via.placeholder.com/400x250"},
+{id: "burger", name: "Classic Burger", price: 110, size: "Single patty", desc: "Juicy beef burger with cheese and fries.", img: "https://via.placeholder.com/400x250"}
+],
+Desserts: [
+{id: "cake", name: "Chocolate Cake", price: 55, size: "1 slice", desc: "Moist chocolate cake with ganache.", img: "https://via.placeholder.com/400x250"},
+{id: "icecream", name: "Ice Cream Bowl", price: 40, size: "3 scoops", desc: "Choose from vanilla, chocolate or strawberry.", img: "https://via.placeholder.com/400x250"},
+{id: "pudding", name: "Malva Pudding", price: 60, size: "1 portion", desc: "Traditional warm pudding with custard.", img: "https://via.placeholder.com/400x250"}
+],
+Drinks: [
+{id: "cola", name: "Cola", price: 20, size: "330ml can", desc: "Chilled soft drink.", img: "https://via.placeholder.com/400x250"},
+{id: "coffee", name: "Cappuccino", price: 30, size: "250ml cup", desc: "Freshly brewed coffee with milk foam.", img: "https://via.placeholder.com/400x250"},
+{id: "juice", name: "Orange Juice", price: 25, size: "300ml glass", desc: "Freshly squeezed orange juice.", img: "https://via.placeholder.com/400x250"}
+]
+};
+
+
+// Load homepage
+function loadHome() {
+let html = `<h2>Menu Categories</h2><div class="grid">`;
+for (let category in menu) {
+html += `<div class="card"><h3>${category}</h3><button onclick="loadCategory('${category}')">View</button></div>`;
+}
+html += `</div>`;
+app.innerHTML = html;
+}
+
+
+// Load category
+function loadCategory(category) {
+let html = `<h2>${category}</h2><div class="grid">`;
+menu[category].forEach(item => {
+html += `<div class="card"><img src="${item.img}" alt="${item.name}"><h3>${item.name}</h3><p>R${item.price}</p><button onclick="loadItem('${category}','${item.id}')">View Item</button></div>`;
+});
+html += `</div>`;
+app.innerHTML = html;
+}
